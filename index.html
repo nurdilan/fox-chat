@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fox-Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="anjay.css">
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- LOGIN -->
+    <div id="login-screen" class="screen">
+        <div class="center-box" style="margin-top: 90px;">
+            <div class="eyebrow">Selamat datang</div>
+            <div class="title">🦊 Fox-Chat</div>
+            <div class="profile-placeholder"></div>
+            <div class="btn-group">
+                <button class="btn-small">📁 Dari file</button>
+                <button class="btn-small">📷 Ambil foto</button>
+            </div>
+            <input type="text" id="login-username" class="input-dark" placeholder="Nama kamu">
+            <button class="btn-green" onclick="loginUser()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="main-menu-screen" class="screen hidden">
+        <div class="header-bar">
+            <div>🦊 Fox-Chat</div>
+            <div style="font-size: 18px; cursor: pointer; color: var(--text-mid);" onclick="navigate('setting-screen')">⚙️</div>
+        </div>
+        <div class="search-bar">🔍 Cari pesan...</div>
+
+        <ul class="chat-list">
+            <li class="chat-item" onclick="navigate('chat-screen')">
+                <div class="pic">🌐</div>
+                <div class="info">
+                    <h4>Global Chat Room</h4>
+                    <p>Mulai ngobrol di sini!</p>
+                </div>
+            </li>
+        </ul>
+
+        <button class="fab" onclick="navigate('add-contact-screen')">+</button>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat-screen" class="screen hidden">
+        <div class="header-bar">
+            <div class="back-link" onclick="navigate('main-menu-screen')">←</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 30px; height: 30px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 50%; display: flex; justify-content:center; align-items:center; font-size: 14px;">🌐</div>
+                <strong>Global Chat</strong>
+            </div>
+            <div style="width: 20px;"></div>
+        </div>
+
+        <div class="chat-area" id="chat-box"></div>
+
+        <div class="input-area">
+            <div>➕</div>
+            <input type="text" id="chat-input" placeholder="Ketik pesan...">
+            <div class="send-btn" onclick="kirimPesan()">➤</div>
+        </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="setting-screen" class="screen hidden">
+        <div class="header-bar">
+            <div class="back-link" onclick="navigate('main-menu-screen')">← Kembali</div>
+            <strong>Pengaturan</strong>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <div class="profile-placeholder"></div>
+        <div class="profile-name">
+            <span id="display-nama">Nama</span>
+            <span class="edit-icon" onclick="navigate('edit-profile-screen')">✎</span>
+        </div>
+        <div class="profile-sub">Akun Fox-Chat</div>
+
+        <div class="section-label">Umum</div>
+        <a href="https://www.google.com/search?q=meme&oq=meme&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7Mg8IARAAGEMYsQMYgAQYigUyDwgCEC4YQxixAxiABBiKBTIMCAMQABhDGIAEGIoFMgoIBBAAGLEDGIAEMgoIBRAAGLEDGIAEMgcIBhAAGIAEMgYIBxBFGDzSAQg0ODY0ajBqN6gCALACAA&sourceid=chrome&ie=UTF-8" target="_blank" class="setting-box">
+            <span style="font-size: 18px; margin-right: 10px;">🛠️</span> Bantuan &amp; perbaikan
+        </a>
+    </div>
+
+    <!-- EDIT PROFILE -->
+    <div id="edit-profile-screen" class="screen hidden">
+        <div class="header-bar" style="border: none; background: transparent;">
+            <div class="back-link" onclick="navigate('setting-screen')">← Kembali</div>
+        </div>
+        <div class="center-box" style="margin-top: 10px;">
+            <div class="eyebrow">Edit profil</div>
+            <div class="title">Perbarui nama</div>
+            <div class="profile-placeholder"></div>
+            <div class="btn-group">
+                <button class="btn-small">📁 Dari file</button>
+                <button class="btn-small">📷 Ambil foto</button>
+            </div>
+            <input type="text" class="input-dark" placeholder="Nama baru">
+            <button class="btn-green" onclick="navigate('setting-screen')">Simpan</button>
+        </div>
+    </div>
+
+    <!-- ADD CONTACT -->
+    <div id="add-contact-screen" class="screen hidden">
+        <div class="header-bar" style="border: none; background: transparent;">
+            <div class="back-link" onclick="navigate('main-menu-screen')">← Kembali</div>
+        </div>
+        <div class="center-box" style="margin-top: 10px;">
+            <div class="eyebrow">Kontak baru</div>
+            <div class="title">Tambahkan kontak</div>
+            <div class="profile-placeholder"></div>
+            <input type="text" class="input-dark" placeholder="Nama kontak">
+            <button class="btn-green" onclick="navigate('main-menu-screen')">Tambahkan</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDJfus5V_FZwPvAErsaQ1yrn_xgJbTSWzc",
+        authDomain: "foxchat-9f43d.firebaseapp.com",
+        databaseURL: "https://foxchat-9f43d-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "foxchat-9f43d",
+        storageBucket: "foxchat-9f43d.firebasestorage.app",
+        messagingSenderId: "335875720182",
+        appId: "1:335875720182:web:79d1a62785aaa247b57dd7",
+        measurementId: "G-0DCHDGQ392"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let myName = "Anonim";
+
+    function loginUser() {
+        const inputNama = document.getElementById('login-username').value;
+        if (inputNama.trim() === "") {
+            alert("Harap isi nama terlebih dahulu!");
+            return;
+        }
+        myName = inputNama;
+        document.getElementById('display-nama').innerText = myName;
+        navigate('main-menu-screen');
+    }
+
+    function kirimPesan() {
+        const inputField = document.getElementById('chat-input');
+        const teksPesan = inputField.value;
+
+        if (teksPesan.trim() !== "") {
+            db.ref("pesan_global").push({
+                pengirim: myName,
+                teks: teksPesan,
+                waktu: Date.now()
+            });
+            inputField.value = "";
+        }
+    }
+
+    document.getElementById('chat-input').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') kirimPesan();
+    });
+
+    db.ref("pesan_global").on("child_added", function(snapshot) {
+        const data = snapshot.val();
+        const chatBox = document.getElementById('chat-box');
+
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+
+        if (data.pengirim === myName) {
+            bubble.classList.add('sent');
+            bubble.innerText = data.teks;
+        } else {
+            bubble.classList.add('received');
+            bubble.innerText = data.pengirim + ": " + data.teks;
+        }
+
+        chatBox.appendChild(bubble);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    function navigate(targetScreenId) {
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(screen => {
+            screen.classList.add('hidden');
+        });
+        document.getElementById(targetScreenId).classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
